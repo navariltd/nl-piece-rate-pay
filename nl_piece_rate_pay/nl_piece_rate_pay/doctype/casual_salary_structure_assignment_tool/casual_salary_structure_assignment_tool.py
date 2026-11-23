@@ -29,7 +29,7 @@ class CasualSalaryStructureAssignmentTool(Document):
 			doc.save()
 
 
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist()
 def get_employees_calculate_weekly_pay():
 	start_date=frappe.form_dict.get("start_date")
 	end_date=frappe.form_dict.get("end_date")

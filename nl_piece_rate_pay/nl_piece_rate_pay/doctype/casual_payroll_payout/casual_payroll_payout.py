@@ -12,7 +12,7 @@ class CasualPayrollPayout(Document):
 		if not self.shift_type:
 			frappe.throw("Shift Type is mandatory field")
   
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist()
 def get_rate():
 	activity=frappe.form_dict.get("activity")
 	item=frappe.form_dict.get("item")
@@ -24,7 +24,7 @@ def get_rate():
 		frappe.throw("Create Costing for this Activity in Casual Activity Item doctype")
 
 
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist()
 def fetch_employees():
 	total_amount=frappe.form_dict.get("total_amount")
 	shift_type=frappe.form_dict.get("shift_type")
@@ -52,7 +52,7 @@ def fetch_employees():
 
  
 #get activity items related to activity type
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist()
 def get_activity_items():
 	activity_type = frappe.form_dict.get("activity_type")
 	items = frappe.get_all("Casual Activity Item", filters={"activity_type": activity_type}, fields=["item"])
@@ -71,4 +71,3 @@ def get_activity_items():
 # 			salary_component_doc.save()
 # 			frappe.db.commit()
 # 	frappe.msgprint(str(salary_component))
-	
