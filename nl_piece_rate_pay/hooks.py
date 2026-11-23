@@ -4,7 +4,11 @@ app_publisher = "Navari Ltd"
 app_description = "FrappeHR App for periodic payments to piece rate employees by Navari Ltd"
 app_email = "mania@navari.co.ke"
 app_license = "GNU Affero General Public License v3.0"
-required_apps = ["frappe/erpnext"]
+required_apps = ["erpnext", "hrms"]
+
+# Frappe v16.50+ reads the exported Dock document in this app. Piece Rate Pay
+# is an HRMS companion, so its workspace is mounted on Frappe HR's rail rather
+# than taking a separate slot on the apps screen.
 
 fixtures = [
     {
